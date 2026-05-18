@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ethan Carlson — Aerospace Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:        #06090f;
+  --bg-mid:    #0b1120;
+  --bg-card:   #0f1828;
+  --gold:      #c9a84c;
+  --gold-dim:  rgba(201,168,76,0.10);
+  --gold-glow: rgba(201,168,76,0.20);
+  --gold-line: rgba(201,168,76,0.28);
+  --cream:     #eae6da;
+  --text:      #d4cfc2;
+  --muted:     #6e7a8a;
+  --border:    rgba(201,168,76,0.14);
+  --border2:   rgba(201,168,76,0.30);
+  --serif:     'Playfair Display', Georgia, serif;
+  --sans:      'Inter', sans-serif;
+  --mono:      'Space Mono', monospace;
+  --nav-h:     68px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+/* ── STARFIELD ── */
+#starfield {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--nav-h);
+  background: rgba(6,9,15,0.80);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6vw;
+}
+
+.nav-logo {
+  font-family: var(--serif);
+  font-size: 18px;
+  font-style: italic;
+  color: var(--gold);
+  text-decoration: none;
+  letter-spacing: 0.02em;
+}
+
+.nav-links {
+  display: flex;
+  gap: 36px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover { color: var(--gold); }
+
+/* ── SECTIONS ── */
+section {
+  position: relative;
+  z-index: 1;
+  padding: 110px 6vw;
+}
+
+.container { max-width: 1080px; margin: 0 auto; }
+
+/* ── HERO ── */
+#hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-top: calc(var(--nav-h) + 80px);
+}
+
+.hero-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.hero-eyebrow {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 22px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.hero-eyebrow::before {
+  content: '';
+  width: 28px; height: 1px;
+  background: var(--gold);
+}
+
+h1.hero-name {
+  font-family: var(--serif);
+  font-size: clamp(46px, 6vw, 78px);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.01em;
+  color: var(--cream);
+  margin-bottom: 8px;
+}
+
+.hero-role {
+  font-family: var(--serif);
+  font-size: clamp(18px, 2.5vw, 26px);
+  font-weight: 400;
+  font-style: italic;
+  color: var(--gold);
+  margin-bottom: 28px;
+}
+
+.hero-desc {
+  font-size: 15px;
+  color: var(--text);
+  line-height: 1.82;
+  max-width: 480px;
+  margin-bottom: 40px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--gold);
+  color: #06090f;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 14px 26px;
+  border-radius: 2px;
+  text-decoration: none;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.btn-gold:hover { opacity: 0.85; transform: translateY(-1px); }
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--border2);
+  color: var(--cream);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 14px 26px;
+  border-radius: 2px;
+  text-decoration: none;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.btn-ghost:hover {
+  background: var(--gold-dim);
+  border-color: var(--gold);
+}
+
+/* Mission badge cluster */
+.mission-badges {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.mission-badge {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--gold);
+  border-radius: 2px;
+  padding: 20px 24px;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.mission-badge:hover {
+  border-color: var(--border2);
+  background: var(--bg-mid);
+}
+
+.badge-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+
+.badge-value {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--cream);
+  line-height: 1.1;
+}
+
+.badge-sub {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+/* ── SECTION HEADER ── */
+.section-eyebrow {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.section-eyebrow::after {
+  content: '';
+  width: 40px; height: 1px;
+  background: var(--gold);
+  opacity: 0.5;
+}
+
+.section-title {
+  font-family: var(--serif);
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--cream);
+  margin-bottom: 52px;
+}
+
+/* ── PERSONAL / VIDEO ── */
+#personal { background: var(--bg-mid); }
+
+.personal-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  max-width: 720px;
+  gap: 0;
+}
+
+.personal-text p {
+  font-size: 15px;
+  color: var(--text);
+  line-height: 1.85;
+  margin-bottom: 28px;
+}
+
+.personal-text p:last-child { margin-bottom: 0; }
+
+.personal-text strong { color: var(--cream); font-weight: 500; }
+
+.personal-text em { color: var(--gold); font-style: italic; }
+
+/* Video embed wrapper */
+.video-wrap {
+  position: relative;
+  aspect-ratio: 16/9;
+  background: var(--bg-card);
+  border: 1px solid var(--border2);
+  border-radius: 3px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 14px;
+  cursor: pointer;
+}
+
+/* Replace this with: <iframe src="YOUR_VIDEO_URL" ...> when you have a video */
+.video-placeholder-icon {
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  background: var(--gold-dim);
+  border: 1px solid var(--border2);
+  display: flex; align-items: center; justify-content: center;
+}
+
+.video-placeholder-icon svg {
+  width: 26px; height: 26px;
+  fill: var(--gold);
+  margin-left: 3px;
+}
+
+.video-placeholder-text {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: center;
+  padding: 0 24px;
+}
+
+.video-corner {
+  position: absolute;
+  top: 12px; left: 12px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--gold);
+  text-transform: uppercase;
+  background: rgba(6,9,15,0.75);
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+}
+
+/* Quick facts */
+.quick-facts {
+  margin-top: 32px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.fact-row {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding: 13px 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.fact-row:last-child { border-bottom: none; }
+
+.fact-key {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  min-width: 84px;
+  flex-shrink: 0;
+}
+
+.fact-val {
+  font-size: 13px;
+  color: var(--cream);
+}
+
+.fact-val a { color: var(--gold); text-decoration: none; }
+
+/* ── FOCUS AREAS ── */
+#focus { background: var(--bg); }
+
+.focus-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.focus-card {
+  background: var(--bg);
+  padding: 36px 30px;
+  transition: background 0.25s;
+}
+
+.focus-card:hover { background: var(--bg-card); }
+
+.focus-icon {
+  font-size: 28px;
+  margin-bottom: 18px;
+  display: block;
+}
+
+.focus-card h3 {
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--cream);
+  margin-bottom: 10px;
+}
+
+.focus-card p {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.75;
+  margin-bottom: 20px;
+}
+
+.focus-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.focus-tag {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  padding: 4px 10px;
+  border: 1px solid var(--border2);
+  border-radius: 2px;
+  color: var(--gold);
+  background: var(--gold-dim);
+}
+
+/* ── MISSIONS ── */
+#missions { background: var(--bg-mid); }
+
+.missions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.mission-item {
+  display: grid;
+  grid-template-columns: 80px 1fr auto;
+  gap: 28px;
+  align-items: start;
+  padding: 30px 32px;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.2s;
+}
+
+.mission-item:last-child { border-bottom: none; }
+.mission-item:hover { background: var(--gold-dim); }
+
+.mission-num {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--gold);
+  letter-spacing: 0.1em;
+  padding-top: 4px;
+}
+
+.mission-name {
+  font-family: var(--serif);
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--cream);
+  margin-bottom: 8px;
+}
+
+.mission-desc {
+  font-size: 13px;
+  color: var(--text);
+  line-height: 1.7;
+  max-width: 620px;
+  margin-bottom: 14px;
+}
+
+.mission-tools {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.mission-tool {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--muted);
+  background: rgba(255,255,255,0.04);
+  padding: 3px 9px;
+  border-radius: 2px;
+  letter-spacing: 0.05em;
+}
+
+.mission-links {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+.mission-link {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+  text-decoration: none;
+  border: 1px solid var(--border2);
+  background: var(--gold-dim);
+  padding: 5px 14px;
+  border-radius: 2px;
+  transition: background 0.2s, opacity 0.2s;
+}
+
+.mission-link:hover {
+  background: rgba(201,168,76,0.20);
+  opacity: 0.9;
+}
+
+.mission-badge-status {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 2px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.status-active {
+  background: rgba(74,190,120,0.10);
+  border: 1px solid rgba(74,190,120,0.28);
+  color: #4abe78;
+}
+
+.status-complete {
+  background: var(--gold-dim);
+  border: 1px solid var(--border2);
+  color: var(--gold);
+}
+
+/* ── EXPERIENCE ── */
+#experience { background: var(--bg); }
+
+.exp-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  position: relative;
+  padding-left: 36px;
+}
+
+.exp-grid::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 10px; bottom: 10px;
+  width: 1px;
+  background: linear-gradient(to bottom, var(--gold) 0%, var(--border2) 100%);
+}
+
+.exp-item {
+  position: relative;
+  padding-bottom: 52px;
+}
+
+.exp-item:last-child { padding-bottom: 0; }
+
+.exp-dot {
+  position: absolute;
+  left: -41px;
+  top: 8px;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 0 3px var(--bg), 0 0 0 4px rgba(201,168,76,0.35);
+}
+
+.exp-period {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+
+.exp-role {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--cream);
+  margin-bottom: 3px;
+  line-height: 1.2;
+}
+
+.exp-org {
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 18px;
+  font-style: italic;
+}
+
+.exp-bullets {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.exp-bullets li {
+  font-size: 14px;
+  color: var(--text);
+  padding-left: 20px;
+  position: relative;
+  line-height: 1.7;
+}
+
+.exp-bullets li::before {
+  content: '›';
+  position: absolute;
+  left: 0;
+  color: var(--gold);
+  font-size: 16px;
+  top: -1px;
+}
+
+/* Award badge */
+.exp-award {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  background: var(--gold-dim);
+  border: 1px solid var(--border2);
+  border-radius: 2px;
+  padding: 6px 14px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+/* ── SKILLS STRIP ── */
+#skills { background: var(--bg-mid); padding: 80px 6vw; }
+
+.skills-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 24px;
+}
+
+.skill-group h4 {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.skill-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.skill-list li {
+  list-style: none;
+  font-size: 13px;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.skill-list li::before {
+  content: '';
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: var(--gold);
+  flex-shrink: 0;
+}
+
+/* ── CREDENTIALS ── */
+.cred-strip {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 48px;
+  padding-top: 48px;
+  border-top: 1px solid var(--border);
+}
+
+.cred-badge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  padding: 12px 18px;
+}
+
+.cred-icon { font-size: 18px; }
+
+.cred-text {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--cream);
+  line-height: 1.4;
+}
+
+.cred-sub {
+  font-size: 10px;
+  color: var(--muted);
+  display: block;
+  margin-top: 2px;
+}
+
+/* ── LIFE SECTION ── */
+#life { background: var(--bg); }
+
+.life-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.life-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+  transition: border-color 0.25s;
+}
+
+.life-card:hover { border-color: var(--border2); }
+
+.life-img-wrap {
+  width: 100%;
+  aspect-ratio: 4/3;
+  overflow: hidden;
+  background: var(--bg-mid);
+}
+
+.life-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.life-card:hover .life-img-wrap img { transform: scale(1.03); }
+
+.life-img-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.life-img-placeholder span { font-size: 28px; opacity: 0.4; }
+
+.life-img-placeholder p {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: center;
+  padding: 0 20px;
+}
+
+.life-text {
+  padding: 24px 26px 28px;
+}
+
+.life-text h3 {
+  font-family: var(--serif);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--cream);
+  margin-bottom: 10px;
+}
+
+.life-text p {
+  font-size: 13px;
+  color: var(--text);
+  line-height: 1.8;
+}
+
+@media (max-width: 860px) {
+  .life-grid { grid-template-columns: 1fr; }
+}
+
+/* ── CONTACT ── */
+#contact {
+  background: var(--bg);
+  text-align: center;
+}
+
+.contact-inner { max-width: 560px; margin: 0 auto; }
+
+.contact-inner .section-eyebrow {
+  justify-content: center;
+}
+.contact-inner .section-eyebrow::after { display: none; }
+
+.contact-email {
+  display: block;
+  font-family: var(--serif);
+  font-size: clamp(20px, 3.5vw, 32px);
+  font-style: italic;
+  color: var(--cream);
+  text-decoration: none;
+  margin: 14px 0 32px;
+  transition: color 0.2s;
+}
+
+.contact-email:hover { color: var(--gold); }
+
+.contact-links {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+}
+
+.contact-link {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-decoration: none;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 3px;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.contact-link:hover { color: var(--gold); border-color: var(--gold); }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--bg-mid);
+  border-top: 1px solid var(--border);
+  padding: 24px 6vw;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+footer p {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+}
+
+/* ── ANIMATIONS ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.in { opacity: 1; transform: translateY(0); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 860px) {
+  .hero-inner, .personal-grid, .about-grid { grid-template-columns: 1fr; gap: 44px; }
+  .focus-grid { grid-template-columns: 1fr; }
+  .mission-item { grid-template-columns: 1fr; }
+  .mission-num { display: none; }
+  nav .nav-links { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- STARFIELD CANVAS -->
+<canvas id="starfield"></canvas>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">Ethan Carlson</a>
+  <ul class="nav-links">
+    <li><a href="#personal">About</a></li>
+    <li><a href="#focus">Focus</a></li>
+    <li><a href="#missions">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#life">Life</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="reveal">
+      <div class="hero-eyebrow">Aerospace Engineer &middot; FAA &middot; Secret Clearance</div>
+      <h1 class="hero-name">Ethan<br/>Carlson.</h1>
+      <p class="hero-role">Launch Operations &amp; Propulsion Systems</p>
+      <p class="hero-desc">
+        FAA-qualified Safety Inspector supporting commercial launch, reentry,
+        and propulsion systems at Vandenberg Space Force Base. Three years
+        keeping missions safe and skies clear — from real-time console operations
+        to fleet-wide airworthiness oversight.
+      </p>
+      <div class="hero-actions">
+        <a href="#missions" class="btn-gold">View Projects &rarr;</a>
+        <a href="#contact" class="btn-ghost">Get In Touch</a>
+      </div>
+    </div>
+    <div class="mission-badges reveal">
+      <div class="mission-badge">
+        <div class="badge-label">Mission Operations</div>
+        <div class="badge-value">40+</div>
+        <div class="badge-sub">Commercial launch, reentry &amp; test missions</div>
+      </div>
+      <div class="mission-badge">
+        <div class="badge-label">Console Operations</div>
+        <div class="badge-value">20+</div>
+        <div class="badge-sub">Real-time operator — crewed &amp; uncrewed</div>
+      </div>
+      <div class="mission-badge">
+        <div class="badge-label">Current Station</div>
+        <div class="badge-value">VSFB</div>
+        <div class="badge-sub">Vandenberg Space Force Base, CA</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PERSONAL + VIDEO -->
+<section id="personal">
+  <div class="container">
+    <div class="personal-grid">
+      <div class="reveal">
+        <div class="section-eyebrow">About Me</div>
+        <h2 class="section-title" style="margin-bottom:28px;">Engineer.<br/>Leader. Builder.</h2>
+        <p>
+          I'm an aerospace engineer with three years of federal experience, with the back half 
+          of that at the <strong>FAA's Office of Commercial Space Transportation</strong>. My work 
+          sits at the intersection of <em>compliance monitoring, flight safety, and real-time 
+          launch operations</em>.
+        </p>
+        <p>
+          What drives me as a leader is the people. I can execute a mission and hit every metric — 
+          but if the people around me aren't more capable and confident coming out the other side, 
+          that doesn't feel like success to me. <strong>The team is always the most important part 
+          of the mission.</strong> I want to be the kind of engineer and leader that people look back on 
+          as someone who made them better, not just someone who got the job done.
+        </p>
+        <p>
+          Outside of work, I strive to be the best version of myself that I can. I actively seek 
+          out discomfort. I believe discipline and the willingness to do hard things consistently — 
+          whether anyone's watching or not — is what separates good from great. I hold myself to 
+          that standard every day.
+        </p>
+        <div class="quick-facts">
+          <div class="fact-row">
+            <span class="fact-key">Location</span>
+            <span class="fact-val">Santa Maria, CA</span>
+          </div>
+          <div class="fact-row">
+            <span class="fact-key">Education</span>
+            <span class="fact-val">B.S. Aerospace Engineering, ERAU — GPA 3.46</span>
+          </div>
+          <div class="fact-row">
+            <span class="fact-key">Phone</span>
+            <span class="fact-val"><a href="tel:2534487984">253-448-7984</a></span>
+          </div>
+          <div class="fact-row">
+            <span class="fact-key">Email</span>
+            <span class="fact-val"><a href="mailto:ethancarlson5@outlook.com">ethancarlson5@outlook.com</a></span>
+          </div>
+          <div class="fact-row">
+            <span class="fact-key">LinkedIn</span>
+            <span class="fact-val"><a href="https://linkedin.com/in/ethan-carlson-" target="_blank">linkedin.com/in/ethan-carlson-</a></span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOCUS AREAS -->
+<section id="focus">
+  <div class="container">
+    <div class="section-eyebrow reveal">Focus Areas</div>
+    <h2 class="section-title reveal">Where I operate.</h2>
+    <div class="focus-grid reveal">
+      <div class="focus-card">
+        <span class="focus-icon">🚀</span>
+        <h3>Propulsion Systems</h3>
+        <p>Evaluation of propulsion performance, failure modes, and in-flight events from aircraft engines to commercial launch vehicles. Experienced in ETOPS, fuel systems, and propulsion controls certification.</p>
+      </div>
+      <div class="focus-card">
+        <span class="focus-icon">🛰</span>
+        <h3>Launch &amp; Reentry Ops</h3>
+        <p>Real-time console operations across 40+ commercial missions at Vandenberg SFB. Analyzing nominal and off-nominal events and communicating technical safety impacts to leadership under operational pressure.</p>
+      </div>
+      <div class="focus-card">
+        <span class="focus-icon">🛡</span>
+        <h3>Flight Safety &amp; RCCA</h3>
+        <p>Standardizing root cause corrective action processes across divisions, conducting safety inspections, and translating complex technical findings into actionable mandatory safety directives.</p>
+      </div>
+      <div class="focus-card">
+        <span class="focus-icon">⚙️</span>
+        <h3>Process Improvement &amp; Execution</h3>
+        <p>Selected to a cross-functional team reshaping the division's inspection process to meet the demands of an accelerating commercial launch cadence. Focused on building scalable workflows that don't sacrifice rigor for speed.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS / MISSIONS -->
+<section id="missions">
+  <div class="container">
+    <div class="section-eyebrow reveal">University Projects</div>
+    <h2 class="section-title reveal">Mission log.</h2>
+    <div class="missions-list reveal">
+      <div class="mission-item">
+        <div class="mission-num">M-01</div>
+        <div>
+          <div class="mission-name">Orbital Debris Laser Remediation</div>
+          <p class="mission-desc">
+            Led a 7-member capstone team designing and integrating a testbed targeting system for an orbital debris mitigation satellite. 
+            System performed infrared detection and visual laser targeting of debris in Low Earth Orbit.
+            Responsible for subsystem safety analysis, full-scale integration, and all technical documentation.
+          </p>
+          <div class="mission-tools">
+            <span class="mission-tool">Systems Integration</span>
+            <span class="mission-tool">IR Detection</span>
+            <span class="mission-tool">Safety Analysis</span>
+            <span class="mission-tool">LEO</span>
+          </div>
+          <div class="mission-links">
+            <a href="https://youtu.be/zU3pTMY-fZ8" target="_blank" class="mission-link">▶ Final Presentation</a>
+            <!-- To add documentation, replace # below with your link:
+            <a href="#" target="_blank" class="mission-link">📄 Technical Report</a>
+            -->
+          </div>
+        </div>
+        <span class="mission-badge-status status-complete">Capstone</span>
+      </div>
+      <div class="mission-item">
+        <div class="mission-num">M-02</div>
+        <div>
+          <div class="mission-name">Exercising in Space — NASA Space Grant</div>
+          <p class="mission-desc">
+            Designed a practical, mass-efficient exercise apparatus for long-duration spaceflight. Led all technical tasks
+            and documentation for a 4-person team. Used trade studies (Analytical Hierarchy Process) and full-scale CAD 
+            modeling. Presented at the NASA Space Grant Symposium and created public outreach educational materials.
+          </p>
+          <div class="mission-tools">
+            <span class="mission-tool">CATIA V5</span>
+            <span class="mission-tool">Trade Studies</span>
+            <span class="mission-tool">AHP</span>
+            <span class="mission-tool">NASA Space Grant</span>
+          </div>
+          <div class="mission-links">
+            <a href="https://youtu.be/0LzyFSwlen4" target="_blank" class="mission-link">▶ Symposium Presentation</a>
+            <!-- To add documentation, replace # below with your link:
+            <a href="#" target="_blank" class="mission-link">📄 Technical Report</a>
+            -->
+          </div>
+        </div>
+        <span class="mission-badge-status status-complete">Symposium</span>
+      </div>
+    </div>
+
+    <div class="section-eyebrow reveal" style="margin-top:64px;">Professional Work</div>
+    <div class="missions-list reveal">
+      <div class="mission-item">
+        <div class="mission-num">P-01</div>
+        <div>
+          <div class="mission-name">FAA Airworthiness Safety Oversight Project</div>
+          <p class="mission-desc">
+            Owned a data-driven oversight project tracking unsafe conditions at a major transport aircraft manufacturer.
+            Developed structured datasets and trend analyses that improved FAA decision-making and were submitted 
+            as supporting evidence in Congressional hearings.
+          </p>
+          <div class="mission-tools">
+            <span class="mission-tool">Data Analysis</span>
+            <span class="mission-tool">Python</span>
+            <span class="mission-tool">Trend Analysis</span>
+            <span class="mission-tool">Congressional Record</span>
+          </div>
+        </div>
+        <span class="mission-badge-status status-active">Active</span>
+      </div>
+      <div class="mission-item">
+        <div class="mission-num">P-02</div>
+        <div>
+          <div class="mission-name">Division-Wide RCCA Program Implementation</div>
+          <p class="mission-desc">
+            Developed and rolled out Root Cause Corrective Action (RCCA) guidance, training materials, and standardized 
+            Jira workflows for the AST Safety Assurance Division. Selected to represent the division in the AST Jira 
+            Working Group, designing tracking structures that enhanced traceability and operational efficiency.
+          </p>
+          <div class="mission-tools">
+            <span class="mission-tool">Jira</span>
+            <span class="mission-tool">RCCA</span>
+            <span class="mission-tool">Process Design</span>
+            <span class="mission-tool">Training</span>
+          </div>
+        </div>
+        <span class="mission-badge-status status-active">Active</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <div class="section-eyebrow reveal">Experience</div>
+    <h2 class="section-title reveal">Career timeline.</h2>
+    <div class="exp-grid reveal">
+
+      <div class="exp-item">
+        <div class="exp-dot"></div>
+        <div class="exp-period">August 2024 — Present</div>
+        <div class="exp-role">Aerospace Engineer / Safety Inspector</div>
+        <div class="exp-org">Federal Aviation Administration — Office of Commercial Space Transportation, VSFB, CA &middot; Grade FV-0861-H</div>
+        <ul class="exp-bullets">
+          <li>Supported 40+ commercial launch, reentry, and test missions (crewed and uncrewed), including 20+ as a real-time console operator analyzing nominal and off-nominal events and communicating technical impacts to leadership.</li>
+          <li>Conducted safety inspections and technical evaluations of launch and reentry operations, including ordnance testing and launch site readiness, assessing compliance with federal regulations.</li>
+          <li>Led division-wide adoption of Root Cause Corrective Action (RCCA) — developed guidance, training materials, and standardized workflows improving issue resolution quality.</li>
+          <li>Represented the division in the AST Jira Working Group; designed workflows and tracking structures enhancing traceability and operational efficiency across the division.</li>
+          <li>Selected as one of two essential employees during the 43-day 2025 government shutdown, ensuring continuity of mission-critical launch and safety operations with 20% of the workforce.</li>
+        </ul>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-dot"></div>
+        <div class="exp-period">May 2023 — August 2024</div>
+        <div class="exp-role">Aviation Safety Engineer</div>
+        <div class="exp-org">Federal Aviation Administration — Integrated Certificate Management Division, Des Moines, WA &middot; Grade FV-0861-H</div>
+        <ul class="exp-bullets">
+          <li>Evaluated propulsion system performance, failure modes, and in-flight events to determine severity, root causes, and required corrective actions across the national airspace.</li>
+          <li>Analyzed engineering data and non-compliances using the Boeing Problem Solving Model (BPSM), presenting findings to multidisciplinary air safety review boards.</li>
+          <li>Authored airworthiness directives for engines and propulsion systems in coordination with international authorities, translating technical findings into mandatory safety actions.</li>
+          <li>Collaborated on certification activities including propulsion controls, fuel tank lightning protection, and ETOPS, supporting verification of compliance with 14 CFR.</li>
+          <li>Owned a data-driven oversight project whose structured datasets and trend analyses were used as supporting evidence in Congressional hearings.</li>
+        </ul>
+        <div class="exp-award">🏆 Aircraft Certification Service Award — Technical Contributions 2023–2024</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="section-eyebrow reveal">Skills &amp; Credentials</div>
+    <h2 class="section-title reveal" style="margin-bottom:36px;">Technical toolkit.</h2>
+    <div class="skills-row reveal">
+      <div class="skill-group">
+        <h4>Engineering Tools</h4>
+        <ul class="skill-list">
+          <li>CATIA V5</li>
+          <li>SolidWorks</li>
+          <li>MATLAB / Simulink</li>
+          <li>ANSYS</li>
+          <li>Python</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h4>Aerospace &amp; Systems</h4>
+        <ul class="skill-list">
+          <li>Propulsion System Evaluation</li>
+          <li>Launch / Reentry Operations</li>
+          <li>Flight Safety Systems</li>
+          <li>Failure Analysis &amp; RCCA</li>
+          <li>Risk &amp; Compliance Analysis</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h4>Certifications</h4>
+        <ul class="skill-list">
+          <li>FAA Qualified Space Safety Inspector</li>
+          <li>U.S. Secret Security Clearance</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h4>Professional</h4>
+        <ul class="skill-list">
+          <li>Jira / Confluence</li>
+          <li>Adobe Creative Suite</li>
+          <li>Microsoft Office Suite</li>
+          <li>Technical Communication</li>
+          <li>Team Leadership</li>
+        </ul>
+      </div>
+    </div>
+    <div class="cred-strip reveal">
+      <div class="cred-badge">
+        <span class="cred-icon">🏛</span>
+        <div class="cred-text">
+          FAA Qualified Safety Inspector
+          <span class="cred-sub">Commercial Space Transportation</span>
+        </div>
+      </div>
+      <div class="cred-badge">
+        <span class="cred-icon">🔒</span>
+        <div class="cred-text">
+          U.S. Government Security Clearance
+          <span class="cred-sub">Secret</span>
+        </div>
+      </div>
+      <div class="cred-badge">
+        <span class="cred-icon">🎓</span>
+        <div class="cred-text">
+          Embry-Riddle Aeronautical University
+          <span class="cred-sub">B.S. Aerospace Engineering — Astronautics, GPA 3.46</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PERSONAL SECTION -->
+<section id="life">
+  <div class="container">
+    <div class="section-eyebrow reveal">Beyond the Mission</div>
+    <h2 class="section-title reveal">Outside the office.</h2>
+
+    <div class="life-grid reveal">
+
+      <div class="life-card">
+        <div class="life-img-wrap">
+          <img src="seattle marathon.jpeg" alt="Seattle Marathon" />
+        </div>
+        <div class="life-text">
+          <h3>Constant Improvement</h3>
+          <p>
+            Whether it's logging miles on a long run, getting back on the soccer field, 
+            or putting in work at the gym, staying physically disciplined keeps me sharp.
+          </p>
+        </div>
+      </div>
+
+      <div class="life-card">
+        <div class="life-img-wrap">
+          <img src="family 2.jpeg" alt="Family" />
+        </div>
+        <div class="life-text">
+          <h3>What I'm Working For</h3>
+          <p>
+            At the end of the day, family is the foundation. They're the reason I hold myself 
+            to a high standard. I want to provide them with the best life possible. Everything 
+            else is built on top of that.
+          </p>
+        </div>
+      </div>
+
+      <div class="life-card">
+        <div class="life-img-wrap">
+          <img src="leading.jpeg" alt="Leading" />
+        </div>
+        <div class="life-text">
+          <h3>Leading From Service</h3>
+          <p>
+            Leadership isn't a title — it's a commitment to the people around you. 
+            Some of my most rewarding moments have come from watching teammates step up 
+            and surprise themselves. That's what I'm always trying to create.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container contact-inner reveal">
+    <div class="section-eyebrow">Contact</div>
+    <h2 class="section-title">Let's connect.</h2>
+    <p style="font-size:15px;color:var(--muted);margin-bottom:28px;line-height:1.8;">
+      Open to new opportunities in commercial space, launch operations, propulsion,
+      or aerospace safety — reach out anytime.
+    </p>
+    <a href="mailto:ethancarlson5@outlook.com" class="contact-email">ethancarlson5@outlook.com</a>
+    <div class="contact-links">
+      <a href="https://linkedin.com/in/ethan-carlson-" target="_blank" class="contact-link">LinkedIn</a>
+      <a href="tel:2534487984" class="contact-link">Phone</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>&copy; 2025 Ethan Carlson</p>
+  <p>Aerospace Engineer &middot; Santa Maria, CA</p>
+</footer>
+
+<script>
+/* ── STARFIELD ── */
+(function(){
+  const c = document.getElementById('starfield');
+  const ctx = c.getContext('2d');
+  let W, H, stars = [];
+
+  function resize() {
+    W = c.width = window.innerWidth;
+    H = c.height = window.innerHeight;
+  }
+
+  function makeStar() {
+    return {
+      x: Math.random() * W,
+      y: Math.random() * H,
+      r: Math.random() * 1.2 + 0.2,
+      a: Math.random(),
+      da: (Math.random() - 0.5) * 0.003
+    };
+  }
+
+  function init() {
+    resize();
+    stars = Array.from({ length: 220 }, makeStar);
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    for (const s of stars) {
+      s.a = Math.max(0.05, Math.min(1, s.a + s.da));
+      if (s.a <= 0.05 || s.a >= 1) s.da *= -1;
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(234,230,218,${s.a * 0.55})`;
+      ctx.fill();
+    }
+    requestAnimationFrame(draw);
+  }
+
+  window.addEventListener('resize', () => { resize(); init(); });
+  init();
+  draw();
+})();
+
+/* ── SCROLL REVEAL ── */
+const reveals = document.querySelectorAll('.reveal');
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('in'), i * 90);
+      obs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.10 });
+reveals.forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
